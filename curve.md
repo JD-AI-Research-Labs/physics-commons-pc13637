@@ -13,10 +13,10 @@ $$
 $$
 In particular [the exclusion certificates](exclusion.md) give
 $$
-  1-\left(\frac{328603}{671397}\right)^2
-                  <\alpha_*\le\frac{5375}{7056}.
+  1-\left(\frac{8214843}{16785157}\right)^2
+                  <\alpha_*\le\frac{137240000}{180391761}.
 $$
-Thus the formula is explicit for all $5375/7056\le\alpha<1$. The numerical location of the transition is between $0.76045$ and $0.76177$.
+Thus the formula is explicit for all $137240000/180391761\le\alpha<1$. The numerical location of the transition is between $0.76047$ and $0.76079$.
 
 ## 1. Proof and reduction to the left half
 
@@ -42,14 +42,14 @@ Indeed, the argument of $P$ is the parameter of the holes. It decreases from $1-
 
 Another lower bound valid on the entire parameter interval is
 $$
-           P(\alpha)\ \ge\ \frac{41}{41+84\sqrt{1-\alpha}}.    \tag{C3}
+           P(\alpha)\ \ge\ \frac{6569}{6569+13431\sqrt{1-\alpha}}.    \tag{C3}
 $$
-Start with the $41/125$ exclusion witness and fill each vacancy independently with a common probability chosen to raise the density to $p\ge41/125$. This independently thins the holes by the factor $(1-p)/(84/125)$. The nearest-neighbor covariance becomes $-(41/84)^2(1-p)^2$ and all more distant covariances remain zero. Equating it to $-(1-\alpha)p^2$ proves (C3). In conjunction with (D2), (D3) and (C1) these are explicit constructions at every parameter.
+Start with the $6569/20000$ exclusion witness and fill each vacancy independently with a common probability chosen to raise the density to $p\ge6569/20000$. This independently thins the holes by the factor $(1-p)/(13431/20000)$. The nearest-neighbor covariance becomes $-(6569/13431)^2(1-p)^2$ and all more distant covariances remain zero. Equating it to $-(1-\alpha)p^2$ proves (C3). In conjunction with (D2), (D3) and (C1) these are explicit constructions at every parameter.
 
 
 ## 3. Comparison with the earlier explicit bounds
 
-In particular the lower estimates improve [Caglioti, Infusino and Kuna, (10)](https://arxiv.org/pdf/1510.02954#page=6) at every $0\le\alpha<1$ other than $1/2$. For $\alpha<1/2$, set $t=\sqrt{1-\alpha}$. Then (C3) exceeds $1/(1+t)^2$ since $41(2+t)>84$. For $\alpha>1/2$, (D3) gives density $L$ with $(1-L)^2=(1-\alpha)L$. We have
+In particular the lower estimates improve [Caglioti, Infusino and Kuna, (10)](https://arxiv.org/pdf/1510.02954#page=6) at every $0\le\alpha<1$ other than $1/2$. For $\alpha<1/2$, set $t=\sqrt{1-\alpha}$. Then (C3) exceeds $1/(1+t)^2$ since $6569(2+t)>13431$. For $\alpha>1/2$, (D3) gives density $L$ with $(1-L)^2=(1-\alpha)L$. We have
 $$
      L(1+\sqrt{2(1-\alpha)})=L+(1-L)\sqrt{2L}>1.
 $$

@@ -48,3 +48,4 @@ if __name__ == "__main__":
     root = Path(__file__).resolve().parent
     verify(root / "small.txt", (2, Fraction(1, 4)))
     verify(root / "table.txt", (108, Fraction(41, 125)))
+    verify(root / "large.txt", (352, Fraction(6569, 20000)))

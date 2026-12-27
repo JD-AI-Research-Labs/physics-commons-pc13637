@@ -1,6 +1,10 @@
 # Two finite certificates for nearest-neighbor exclusion
 
-We prove
+The updated bounds are
+$$
+      6569/20000\le\bar\rho(0)<32859372/10^8.
+$$
+The lower bound follows from the second large table in §1. The upper bound follows from the [37-site inequality](terms.md). For comparison, the original certificates below prove
 $$
              41/125\ \le\ \bar\rho(0)\ <\ 328603/10^6.         \tag{E1}
 $$
@@ -22,7 +26,7 @@ $$
 
 The uniform shift gives stationarity, and the unconditional mean of every site within a block is $p$. There are no neighboring occupied sites. Two distinct blocks are independent before the random shift unless consecutive. Consecutive blocks are conditionally independent given their shared coin. In each, only the mean at the endpoint touching that coin depends on it. Hence a pair from different blocks at separation at least two has product moment $p^2$, even with the phase fixed. For $2\le k<n$ these pairs account for $k$ out of $n$ phases, and (E2) supplies the remaining contribution. At $k\ge n$ all pairs are in different blocks. Thus the construction works at every lag.
 
-The witness [table.txt](table.txt) uses $n=108$, $p=41/125$ and 432 rows. Each row, after the header, gives $a,b$, the $n$ bits of one word, and its positive integer weight. Divide by the common denominator from the header to obtain its conditional probability given $a,b$. The header begins with $n,p$. The checker sums the weights with integer counters and verifies each displayed or listed condition. [A two-site table](small.txt) illustrates the convention at $p=1/4$. For example, with both permissions set, its two possible outputs are $01$ and $10$, each of probability $1/2$.
+The new witness [large.txt](large.txt) uses $n=352$, $p=6569/20000$ and 1,760 weighted rows. The earlier witness [table.txt](table.txt) uses $n=108$, $p=41/125$ and 432 rows. In both tables each row, after the header, gives $a,b$, the $n$ bits of one word, and its positive integer weight. Divide by the common denominator from the header to obtain its conditional probability given $a,b$. The header begins with $n,p$. The checker sums the weights with integer counters and verifies each displayed or listed condition. [A two-site table](small.txt) illustrates the convention at $p=1/4$. For example, with both permissions set, its two possible outputs are $01$ and $10$, each of probability $1/2$.
 
 ## 2. A local cost and its zero edges
 

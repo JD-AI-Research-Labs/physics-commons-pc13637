@@ -10,11 +10,13 @@ $$
 $$
 We treat $0\le\alpha<1$. The constructions improve the explicit lower bounds in [Caglioti, Infusino and Kuna, (10)](https://arxiv.org/pdf/1510.02954#page=6) throughout this range except at the solved point $1/2$.
 
-* **Exclusion.** [Two certificates](exclusion.md) give $0.328\le P(0)<0.328603$. The lower bound uses a stationary process built from 108-site blocks. The upper bound extends the local inequality of [Kuang, #6461](https://github.com/OpenRSI-Foundation/physics-commons/issues/6461) by retaining longer histories after transitions with zero residual cost.
+* **Exclusion.** The [352-site construction](exclusion.md) and a [37-site inequality](terms.md) give $0.32845\le P(0)<0.32859372$. The inequality also applies to particles and holes at positive parameters. The construction improves the $0.3282$ lower bound in [Bo Chen, #10153](https://github.com/OpenRSI-Foundation/physics-commons/issues/10153). Our earlier upper bound develops the local inequality of [Kuang, #6461](https://github.com/OpenRSI-Foundation/physics-commons/issues/6461).
+* **Regularity.** The curve has [optimal global Hölder exponent $1/2$](modulus.md) on $[0,1]$ after setting $P(1)=1$. It is [absolutely continuous](transport.md) with a globally Lipschitz inverse. It is locally bi-Lipschitz away from $0,1/2,1$.
+* **Interior bounds.** The [20-site profiles](profiles.md) give lower bounds throughout 14 intervals and on their particle-hole images. Examples include $P(1/4)\ge0.392$, $P(1/3)\ge1001/2400$ and $0.658\le P(3/4)<0.66309018$, using the [37-site inequality](terms.md) for the upper estimate.
 * **Exact branch.** [Particle-hole duality](curve.md) gives
 $$
            P(\alpha)=\frac{1}{1+\sqrt{1-\alpha}}
-                 \qquad(5375/7056\le\alpha<1).
+                 \qquad(137240000/180391761\le\alpha<1).
 $$
   More precisely, this formula holds exactly for $\alpha\ge1-(P(0)/(1-P(0)))^2$. The proofs also reduce the entire right half of the curve to the left half.
 * **At one half.** [A renewal construction and a height estimate](dimers.md) determine both slopes. For $h\downarrow0$,
@@ -27,23 +29,32 @@ $$
 
 ## Reproduction
 
-The proofs other than the two exclusion certificates can be checked directly. For the certificates, download this directory together and run both commands from it with Python 3.9 or later.
+For all finite certificates download this directory together and run the following commands with Python 3.9 or later.
 
 ~~~sh
 python3 -IB lower.py
 python3 -IB upper.py
+python3 -IB check_trie.py
+python3 -IB check_profiles.py
 ~~~
 
-Both programs use only the standard library. The expected output is
+The programs use only the standard library. The expected output is
 
 ~~~text
 Verified density 1/4, 2 sites and 7 weighted rows.
 Verified density 41/125, 108 sites and 432 weighted rows.
+Verified density 6569/20000, 352 sites and 1760 weighted rows.
 Verified 243580 states and 392099 arcs.
 Necessary polynomial coefficients 628462933, -3279466506, 4159842466.
 Excluded density 328603/1000000.
+Verified 50101 states and 100202 arcs.
+Necessary polynomial coefficients 1909488754 -10000000000 12747981599 3516000000
+At 0/1 excluded density 32859372/100000000
+At 1/20 excluded density 34296364/100000000
+At 3/4 excluded density 66309018/100000000
+Verified 29 profiles and 14 intervals.
 ~~~
 
-[lower.py](lower.py) first checks [a small example](small.txt) and then verifies [the rational witness](table.txt). [upper.py](upper.py) builds both graphs from scratch and checks every edge inequality. No floating-point optimization enters either verification. See the [research and audit record](log.md) for how the inputs were found.
+[lower.py](lower.py) first checks [a small example](small.txt) and then verifies [the earlier table](table.txt) and [the new one](large.txt). [upper.py](upper.py) builds both graphs from scratch and checks every edge inequality. [check_trie.py](check_trie.py) verifies the new suffix graph using [its stored tree](suffix.txt). [check_profiles.py](check_profiles.py) tests the [block tables](profiles.txt) and polynomial comparisons for the interval construction. No floating-point optimization enters verification. See the [research and audit record](log.md) for how the inputs were found.
 
 [Physics Commons task](https://openrsi.foundation/openrsi-physics/commons/p/PC-013637/). Jacob Damböck initiated the project and authorized autonomous research. OpenAI Codex (GPT-6) and collaborating agents performed the derivation, writing and checks. See [licensing](LICENSE.md).
